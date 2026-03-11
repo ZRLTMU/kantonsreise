@@ -49,6 +49,7 @@ export class UserTripService {
   public currentTrips: Trip[];
   public departureDate: Date;
   public currentAppStage: APP_STAGE;
+  public disableJourneyPagination: boolean;
 
   public permalinkRelativeURL: string | null;
   public otherVersionURL: string | null;
@@ -103,6 +104,7 @@ export class UserTripService {
     
     this.departureDate = this.computeInitialDate()
     this.currentAppStage = DEFAULT_APP_STAGE;
+    this.disableJourneyPagination = false;
 
     this.permalinkRelativeURL = null;
     this.otherVersionURL = null;
@@ -449,6 +451,31 @@ export class UserTripService {
     this.tripsDataUpdated.emit(tripsData);
 
     this.currentTrips = trips;
+  }
+
+  public markInitialLocationsLoaded() {
+    this._initialLocationsChanges.next(true);
+  }
+
+  public applyScriptedTripStep(fromTripPlace: TripPlace, toTripPlace: TripPlace, departureDate: Date) {
+    this.fromTripPlace = fromTripPlace;
+    this.toTripPlace = toTripPlace;
+    this.viaTripLocations = [];
+    this.isViaEnabled = false;
+    this.tripModeType = 'monomodal';
+    this.tripTransportMode = 'public_transport';
+    this.currentBoardingType = 'Dep';
+    this.numberOfResults = 1;
+    this.numberOfResultsBefore = null;
+    this.numberOfResultsAfter = null;
+    this.disableJourneyPagination = true;
+    this.currentTrips = [];
+
+    this.updateDepartureDateTime(departureDate);
+    this.locationsUpdated.emit();
+    this.mapActiveTripSelected.emit(null);
+    this.searchParamsReset.emit();
+    this.updateURLs();
   }
 
   private updateFares(fareResults: OJP_Types.FareResultSchema[]) {

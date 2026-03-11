@@ -22,6 +22,7 @@ import { JourneyPointInputComponent } from './search-form/journey-point-input/jo
 import { JourneyResultsComponent } from './journey/journey-results/journey-results.component';
 import { JourneyResultRowComponent } from './journey/journey-result-row/journey-result-row.component'
 import { JourneySearchComponent } from './journey/journey-search/journey-search.component';
+import { JourneyConfirmationDialogComponent } from './journey/journey-confirmation-dialog/journey-confirmation-dialog.component';
 import { MapComponent } from './map/map.component';
 import { ResultTripLegComponent } from './journey/journey-result-row/result-trip-leg/result-trip-leg.component';
 import { SearchFormComponent } from './search-form/search-form.component';
@@ -58,6 +59,7 @@ import { StopClickPropagationDirective } from './shared/components/stop-click-pr
     JourneyResultsComponent,
     JourneyResultRowComponent,
     JourneySearchComponent,
+    JourneyConfirmationDialogComponent,
     MapComponent,
     ResultTripLegComponent,
     SearchFormComponent,

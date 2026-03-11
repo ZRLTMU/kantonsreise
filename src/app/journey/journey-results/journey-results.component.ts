@@ -45,6 +45,10 @@ export class JourneyResultsComponent implements OnInit {
       return false;
     }
 
+    if (this.userTripService.disableJourneyPagination) {
+      return false;
+    }
+
     const hasPublicTransport = this.userTripService.hasPublicTransport();
 
     return hasPublicTransport;

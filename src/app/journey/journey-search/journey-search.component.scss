@@ -2,3 +2,34 @@
   overflow-x: hidden;
   overflow-y: scroll;
 }
+
+.route-layout {
+  min-height: 0;
+}
+
+.route-sidebar {
+  width: 600px;
+}
+
+.scripted-route-panel {
+  border: 1px solid var(--sbb-color-cloud, #dcdcdc);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #f6f6f6 0%, #ffffff 100%);
+  padding: 1.25rem;
+}
+
+.route-status {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (max-width: 991px) {
+  .route-layout {
+    flex-direction: column;
+  }
+
+  .route-sidebar {
+    width: 100%;
+    max-height: 50%;
+  }
+}

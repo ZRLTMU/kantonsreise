@@ -1,20 +1,50 @@
 <div class="d-flex flex-column vh-100 overflow-hidden">
   <web-header class="ms-2"></web-header>
   <nav sbb-tab-nav-bar>
-    <a sbb-tab-link [active]="'true'">Journey Search</a>
+    <a sbb-tab-link [active]="'true'">Journey Route</a>
     <a sbb-tab-link [active]="'false'" [routerLink]="'../board'" [queryParams]="this.queryParams">Station Board</a>
     <a sbb-tab-link [active]="'false'" [routerLink]="'../trip'" [queryParams]="this.queryParams">Trip Info</a>
   </nav>
 
   <div class="flex-grow-1 d-flex flex-column overflow-hidden p-3">
-    <div class="d-flex gap-2 flex-grow-1 overflow-hidden">
-      <div class="d-flex flex-column overflow-x-hidden overflow-y-auto" style="width: 600px;">
-        
-        <div class="flex-shrink-0">
-          <app-search-form></app-search-form>
-        </div>
+    <div class="d-flex gap-2 flex-grow-1 overflow-hidden route-layout">
+      <div class="d-flex flex-column overflow-hidden route-sidebar">
+        <section class="scripted-route-panel mb-3">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <div class="text-uppercase small text-muted">Preconfigured Route</div>
+              <h1 class="sbb-title-4 mb-2">Sequential OJP journey playback</h1>
+            </div>
+            <div class="text-end small text-muted" *ngIf="this.model.lastSaturday">
+              <div>Route date</div>
+              <div>{{ this.model.lastSaturday | date:'dd.MM.yyyy' }}</div>
+            </div>
+          </div>
 
-        <div class="flex-grow-1 overflow-x-hidden overflow-y-scroll">
+          <div class="route-status mt-3">
+            <div *ngIf="!this.model.isShowingFullRoute">Journey {{ this.model.currentStep || 1 }} / {{ this.model.totalSteps }}</div>
+            <div *ngIf="this.model.isShowingFullRoute">Full trip overview with all journey segments</div>
+            <div *ngIf="this.model.currentSegment">
+              {{ this.model.currentSegment.from.station }} to {{ this.model.currentSegment.to.station }}
+            </div>
+            <div *ngIf="this.model.currentSegment">
+              Departure {{ this.formatJourneyDate(this.model.currentSegment.departureDate) }}
+            </div>
+            <div *ngIf="this.model.currentSegment">
+              Arrival {{ this.formatJourneyDate(this.model.currentSegment.arrivalDate) }}
+            </div>
+          </div>
+
+          <div class="mt-3" *ngIf="this.model.isInitializing || this.model.isLoadingJourney">
+            <div class="spinner-border" role="status" aria-hidden="true"></div>
+          </div>
+
+          <div class="alert alert-danger mt-3 mb-0" *ngIf="this.model.errorMessage">
+            {{ this.model.errorMessage }}
+          </div>
+        </section>
+
+        <div class="flex-grow-1 overflow-x-hidden overflow-y-auto wrapper-results-content">
           <journey-results></journey-results>
         </div>
       </div>
